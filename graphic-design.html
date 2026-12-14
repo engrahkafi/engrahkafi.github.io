@@ -43,6 +43,8 @@ strong{color:var(--ac);font-weight:600}
 .back:hover{color:var(--ac)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:780px){.hero{grid-template-columns:1fr}}
+@media(max-width:640px){html{scroll-padding-top:76px}header{gap:8px;padding:10px 14px}header b{flex:1;font-size:15px}.mnu{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;font-size:18px;padding:0}.ib,.lang>button{padding:6px 11px}.lang>button{max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 8px);flex-direction:column;gap:4px;padding:10px;background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh2);overflow:visible;z-index:29}nav.open{display:flex;animation:dn .25s ease}@keyframes dn{from{opacity:0;transform:translateY(-8px)}}nav a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:17px;font-weight:600;color:var(--tx);border-radius:14px}nav a::after{content:"→";color:var(--ac)}nav a:active,nav a:hover{background:var(--bg)}}
+.mnu{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .skiptranslate>iframe,.goog-te-banner-frame{display:none!important}body{top:0!important}#goog-gt-tt,.goog-tooltip{display:none!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
 .btn{padding:10px 20px;border-radius:999px;border:1px solid var(--bd);font-weight:600;font-size:15px;background:var(--card);color:var(--tx);cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
@@ -118,9 +120,12 @@ footer { text-align: center; padding: 30px; width: 100%; display: block; margin-
 </div>
 </div>
 </main>
-<div style="text-align: center; margin: 40px 0;"><a href="engineering-design.html" class="btn p" style="background: linear-gradient(120deg, #e6002b, #b3001f); color: white; border: none; padding: 12px 30px; font-size: 16px; font-weight: 750; box-shadow: 0 0 22px rgba(230,0,43,0.65); display: inline-block; border-radius: 999px;">Next →</a></div>
+<div style="text-align: center; margin: 40px 0;">
+<a href="engineering-design.html" class="btn p" style="background: linear-gradient(120deg, #e6002b, #b3001f); color: white; border: none; padding: 12px 30px; font-size: 16px; font-weight: 750; box-shadow: 0 0 22px rgba(230,0,43,0.65); display: inline-block; border-radius: 999px;">Next →</a>
+</div>
 <footer>© 2026 Abdulla Hil Kafi</footer>
 <script>
+const $=s=>document.querySelector(s);
 const themeToggle = document.getElementById('th');
 if(themeToggle) {
   const currentTheme = localStorage.getItem('theme') || 'light';
@@ -130,6 +135,13 @@ if(themeToggle) {
     document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
     localStorage.setItem('theme', isDark ? 'light' : 'dark');
   });
+}
+// Mobile menu toggle
+const nv=document.querySelector("nav"),mb=$("#mb");
+if(mb){
+  mb.onclick=e=>{e.stopPropagation();const o=nv.classList.toggle("open");mb.textContent=o?"✕":"☰"};
+  nv.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nv.classList.remove("open");mb.textContent="☰"}));
+  document.addEventListener("click",e=>{if(!e.target.closest("nav")&&e.target!==mb){nv.classList.remove("open");mb.textContent="☰"}});
 }
 </script>
 </body>
